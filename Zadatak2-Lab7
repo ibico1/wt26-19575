@@ -1,0 +1,39 @@
+const express = require('express');
+const app = express();
+
+const ponude = [
+    { id: 1, naziv: 'Laptop', cijena: 1200 },
+    { id: 2, naziv: 'Monitor', cijena: 350 },
+    { id: 3, naziv: 'Tastatura', cijena: 80 },
+    { id: 4, naziv: 'Mis', cijena: 40 }
+];
+
+app.get('/ponude/izvjestaj', function (req, res) {
+    let ukupnaVrijednost = 0;
+    for (let i = 0; i < ponude.length; i++) {
+        ukupnaVrijednost += ponude[i].cijena;
+    }
+
+    res.json({
+        ukupan_broj_ponuda: ponude.length,
+        ukupna_vrijednost: ukupnaVrijednost
+    });
+});
+
+app.get('/ponude/:id', function (req, res) {
+    const id = Number(req.params.id);
+    const ponuda = ponude.find(function (p) {
+        return p.id === id;
+    });
+
+    if (!ponuda) {
+        res.status(404).json({ greska: 'Ponuda ne postoji.' });
+        return;
+    }
+
+    res.json(ponuda);
+});
+
+app.listen(8080, function () {
+    console.log('Server: http://localhost:8080/ponude/1');
+});
