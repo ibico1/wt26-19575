@@ -1,0 +1,26 @@
+doctype html
+html(lang='bs')
+  head
+    title Nacrt prijedloga aktivnosti
+  body
+    h1 Nacrt prijedloga aktivnosti
+    form#forma
+      p
+        label(for='naslov') Naslov
+        br
+        input#naslov(type='text', name='naslov')
+      p
+       label(for='opis') Kratki opis
+       br
+       input#opis(type='text', name='opis')
+      p
+        label(for='kategorija') Kategorija
+        br
+        select#kategorija(name='kategorija')
+          option(value='sport') Sport
+          option(value='jezik') Jezik
+          option(value='muzika') Muzika
+      button#sacuvaj(type='button') Sačuvaj
+      button#obrisi(type='button') Obrisi nacrt
+    p#poruka
+    script(src='/nacrt.js')
