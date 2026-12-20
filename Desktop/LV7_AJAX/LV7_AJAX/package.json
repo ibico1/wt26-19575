@@ -1,0 +1,13 @@
+{
+  "name": "wt-lv7-ajax",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "zadatak1": "node zadatak1/server.js",
+    "zadatak2": "node zadatak2/server.js",
+    "zadatak3": "node zadatak3/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
