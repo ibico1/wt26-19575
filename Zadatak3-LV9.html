@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zadatak 3 - Vremenske oznake</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 30px auto; padding: 0 16px; }
+        input { width: 100%; box-sizing: border-box; padding: 8px; margin: 4px 0 12px; }
+        button { padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <label for="pocetak">Početak aktivnosti (HH:MM)</label>
+    <input type="text" id="pocetak" placeholder="08:30">
+
+    <label for="recenica">Rečenica</label>
+    <input type="text" id="recenica" placeholder="Predavanje je od 09:00 do 10:45">
+
+    <button id="dugme">Provjeri</button>
+
+    <p id="rezultatUnosa"></p>
+    <p>Pronađene vremenske oznake:</p>
+    <ul id="lista"></ul>
+
+    <script src="Zadatak3-LV9.js"></script>
+</body>
+</html>
