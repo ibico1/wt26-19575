@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Javne prijave</title>
+</head>
+<body>
+    <h1>Prijave</h1>
+    <ul id="lista"></ul>
+    <script>
+        const lista = document.getElementById('lista');
+        function dodaj(tekst) {
+            const li = document.createElement('li');
+            li.textContent = tekst; // textContent štiti od XSS-a
+            lista.appendChild(li);
+        }
+        fetch('/prijave')
+            .then(r => {
+                if (!r.ok) throw new Error();
+                return r.json();
+            })
+            .then(prijave => prijave.forEach(p => dodaj(p.id + ': ' + p.naziv)))
+            .catch(() => dodaj('Prijave se ne mogu učitati.'));
+    </script>
+</body>
+</html>
